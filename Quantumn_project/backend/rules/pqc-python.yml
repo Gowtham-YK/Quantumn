@@ -1,0 +1,24 @@
+rules:
+  - id: quantumsafe.python.rsa-usage
+    languages: [python]
+    severity: ERROR
+    message: RSA usage is vulnerable to a cryptographically relevant quantum computer; assess ML-KEM or ML-DSA migration by purpose.
+    pattern-either:
+      - pattern: rsa.generate_private_key(...)
+      - pattern: RSA.generate(...)
+      - pattern: from Crypto.PublicKey import RSA
+  - id: quantumsafe.python.ec-signature
+    languages: [python]
+    severity: ERROR
+    message: Elliptic-curve signature usage; plan migration to ML-DSA or SLH-DSA.
+    pattern-either:
+      - pattern: ec.ECDSA(...)
+      - pattern: ec.generate_private_key(...)
+      - pattern: ed25519.Ed25519PrivateKey.generate()
+  - id: quantumsafe.python.ec-key-agreement
+    languages: [python]
+    severity: ERROR
+    message: Classical elliptic-curve key agreement; assess hybrid ML-KEM migration.
+    pattern-either:
+      - pattern: x25519.X25519PrivateKey.generate()
+      - pattern: $KEY.exchange(...)

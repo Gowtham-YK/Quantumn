@@ -1,0 +1,11 @@
+Port 22
+Protocol 2
+HostKey /etc/ssh/ssh_host_rsa_key
+
+Ciphers aes128-cbc,aes128-ctr,aes128-gcm,aes256-cbc,aes256-ctr,aes256-gcm,3des-cbc,chacha20-poly1305@openssh.com
+
+MACs hmac-sha1,hmac-sha2-256,hmac-sha2-512
+
+KexAlgorithms diffie-hellman-group14-sha256,diffie-hellman-group16-sha512,ecdh-sha2-nistp256,ecdh-sha2-nistp384,curve25519-sha256
+
+HostKeyAlgorithms ssh-rsa,ssh-ed25519,ecdsa-sha2-nistp256,ecdsa-sha2-nistp384

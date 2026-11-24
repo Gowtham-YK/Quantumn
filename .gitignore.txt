@@ -1,0 +1,30 @@
+
+# Python virtual environments
+**/.venv/
+**/venv/
+**/__pycache__/
+*.pyc
+
+# Node dependencies and cache
+**/node_modules/
+**/.cache/
+**/dist/
+**/build/
+
+# Environment files
+.env
+.env.*
+!.env.example
+
+# IDE files
+.vscode/
+.idea/
+
+# Logs
+*.log
+**/.venv/
+**/venv/
+**/node_modules/
+**/.cache/
+**/__pycache__/
+.env
